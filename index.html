@@ -6,6 +6,9 @@
     <title>XLRATE Corporate Consultancy LLP | OPC Registration & Business Services</title>
     <meta name="description" content="XLRATE Corporate Consultancy LLP - Expert OPC registration, company formation, and compliance services in Jammu. CA, CS & Advocates team.">
     
+    <!-- Favicon (inline SVG) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232E7D32'/%3E%3Cpath fill='%23FFFFFF' d='M50 25 L30 45 L45 45 L45 75 L55 75 L55 45 L70 45 Z'/%3E%3Ccircle cx='65' cy='30' r='8' fill='%23F9A825'/%3E%3C/svg%3E">
+    
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
@@ -34,9 +37,10 @@
             font-weight: 700;
         }
         
-        /* Hero Section */
+        /* Hero Section with Background Image + Gradient Overlay */
         .hero-section {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            background: linear-gradient(135deg, rgba(232, 245, 233, 0.95) 0%, rgba(187, 222, 251, 0.9) 100%),
+                        url('data:image/svg+xml,%3Csvg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M11 18c3.866 0 7 3.134 7 7s-3.134 7-7 7-7-3.134-7-7 3.134-7 7-7zm48 25c3.866 0 7 3.134 7 7s-3.134 7-7 7-7-3.134-7-7 3.134-7 7-7zm-43-7c3.866 0 7 3.134 7 7s-3.134 7-7 7-7-3.134-7-7 3.134-7 7-7zm63-19c3.866 0 7 3.134 7 7s-3.134 7-7 7-7-3.134-7-7 3.134-7 7-7zM39 55c3.866 0 7 3.134 7 7s-3.134 7-7 7-7-3.134-7-7 3.134-7 7-7z" fill="%232E7D32" fill-opacity="0.05" fill-rule="evenodd"/%3E%3C/svg%3E');
             position: relative;
             padding: 100px 0;
             overflow: hidden;
@@ -49,7 +53,7 @@
             right: -10%;
             width: 600px;
             height: 600px;
-            background: radial-gradient(circle, rgba(46,125,50,0.1) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(46,125,50,0.15) 0%, transparent 70%);
             border-radius: 50%;
         }
         
@@ -87,12 +91,14 @@
             border-radius: 50px;
             transition: all 0.3s;
             box-shadow: 0 4px 15px rgba(46,125,50,0.3);
+            color: white;
         }
         
         .btn-primary-custom:hover {
             background-color: var(--dark-green);
             transform: translateY(-2px);
             box-shadow: 0 6px 20px rgba(46,125,50,0.4);
+            color: white;
         }
         
         .btn-whatsapp {
@@ -136,9 +142,14 @@
             background: linear-gradient(90deg, var(--primary-green), var(--rocket-blue));
         }
         
-        .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        @media (hover: hover) {
+            .service-card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            }
+        }
+        .service-card:active {
+            transform: translateY(-5px);
         }
         
         .service-icon {
@@ -154,15 +165,10 @@
             margin-bottom: 1.5rem;
         }
         
-        /* Benefits Path */
+        /* Benefits Section */
         .benefits-section {
             background: var(--bg-light);
             position: relative;
-        }
-        
-        .path-container {
-            position: relative;
-            padding: 40px 0;
         }
         
         .benefit-node {
@@ -215,9 +221,13 @@
             color: var(--primary-green);
         }
         
-        /* Contact Section */
+        /* Contact Section with City Silhouette Background */
         .contact-section {
-            background: linear-gradient(135deg, var(--text-dark) 0%, #1a237e 100%);
+            background: linear-gradient(135deg, var(--text-dark) 0%, #1a237e 100%),
+                        url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" preserveAspectRatio="none"%3E%3Cpath fill="%23ffffff" fill-opacity="0.05" d="M0,200 L0,150 Q100,100 200,140 T400,120 T600,150 T800,110 T1000,130 T1200,90 L1200,200 Z" /%3E%3C/svg%3E');
+            background-size: cover, 100% auto;
+            background-position: center, bottom;
+            background-repeat: no-repeat, repeat-x;
             color: white;
             position: relative;
             overflow: hidden;
@@ -248,6 +258,12 @@
             border: none;
             border-radius: 10px;
             padding: 12px 20px;
+        }
+        
+        .form-control-custom:focus {
+            outline: 2px solid var(--primary-green);
+            outline-offset: 2px;
+            box-shadow: none;
         }
         
         /* Navbar */
@@ -281,6 +297,11 @@
             padding: 40px 0;
         }
         
+        .footer a:hover {
+            opacity: 1 !important;
+            text-decoration: underline !important;
+        }
+        
         /* Floating WhatsApp Button */
         .float-whatsapp {
             position: fixed;
@@ -307,13 +328,55 @@
             background: #128C7E;
         }
         
+        /* Mobile Responsiveness Fixes */
         @media (max-width: 768px) {
+            .hero-section {
+                padding: 120px 0 60px;
+            }
+            .min-vh-100 {
+                min-height: auto !important;
+            }
             .hero-title {
                 font-size: 2.5rem;
             }
             .hero-title span::after {
                 display: none;
             }
+            .contact-section .card-body {
+                padding: 1.5rem !important;
+            }
+            .float-whatsapp {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .position-absolute.bottom-0.end-0 {
+                position: relative !important;
+                transform: none !important;
+                width: 100% !important;
+                margin-top: 1rem;
+            }
+            body {
+                font-size: 15px;
+            }
+            h2 {
+                font-size: 2rem !important;
+            }
+        }
+        
+        /* Phone/Email Links */
+        .contact-link {
+            color: inherit;
+            text-decoration: none;
+        }
+        .contact-link:hover {
+            text-decoration: underline;
+            color: var(--accent-gold);
         }
     </style>
 </head>
@@ -328,6 +391,10 @@
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
+            <!-- Mobile-only CTA button -->
+            <a href="https://wa.me/917780932614" class="btn btn-primary-custom d-lg-none ms-auto me-2">
+                <i class="bi bi-whatsapp"></i> Chat
+            </a>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
@@ -336,7 +403,7 @@
                     <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
                 </ul>
-                <a href="https://wa.me/917780932614" class="btn btn-primary-custom ms-lg-3" target="_blank">
+                <a href="https://wa.me/917780932614" class="btn btn-primary-custom ms-lg-3 d-none d-lg-inline-block" target="_blank">
                     <i class="bi bi-whatsapp me-2"></i>Chat Now
                 </a>
             </div>
@@ -406,7 +473,6 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- Decorative elements -->
                         <div class="position-absolute top-0 end-0 translate-middle-y bg-warning rounded-circle p-3 shadow" style="z-index: -1; opacity: 0.8;">
                             <i class="bi bi-star-fill text-white"></i>
                         </div>
@@ -659,7 +725,7 @@
                         <div class="col-6">
                             <div class="d-flex align-items-center">
                                 <i class="bi bi-envelope-fill text-success me-2"></i>
-                                <span>xlratecorp@gmail.com</span>
+                                <a href="mailto:xlratecorp@gmail.com" class="contact-link">xlratecorp@gmail.com</a>
                             </div>
                         </div>
                     </div>
@@ -696,7 +762,10 @@
                             </div>
                             <div class="ms-3">
                                 <h6 class="mb-0">Phone/WhatsApp</h6>
-                                <p class="mb-0 opacity-75">+91 77809 32614<br>+91 91034 99953</p>
+                                <p class="mb-0 opacity-75">
+                                    <a href="tel:+917780932614" class="text-white contact-link">+91 77809 32614</a><br>
+                                    <a href="tel:+919103499953" class="text-white contact-link">+91 91034 99953</a>
+                                </p>
                             </div>
                         </div>
                         
@@ -706,7 +775,9 @@
                             </div>
                             <div class="ms-3">
                                 <h6 class="mb-0">Email</h6>
-                                <p class="mb-0 opacity-75">xlratecorp@gmail.com</p>
+                                <p class="mb-0 opacity-75">
+                                    <a href="mailto:xlratecorp@gmail.com" class="text-white contact-link">xlratecorp@gmail.com</a>
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -773,9 +844,9 @@
                     <h4 class="text-success mb-3"><i class="bi bi-rocket-takeoff-fill me-2"></i>XLRATE</h4>
                     <p class="opacity-75">Your trusted partner for corporate governance, finance, and credit solutions. Expert guidance from CA, CS & Advocates.</p>
                     <div class="d-flex gap-3 mt-3">
-                        <a href="#" class="text-white opacity-75 hover-opacity-100"><i class="bi bi-facebook fs-4"></i></a>
-                        <a href="#" class="text-white opacity-75 hover-opacity-100"><i class="bi bi-linkedin fs-4"></i></a>
-                        <a href="#" class="text-white opacity-75 hover-opacity-100"><i class="bi bi-instagram fs-4"></i></a>
+                        <a href="#" class="text-white opacity-75"><i class="bi bi-facebook fs-4"></i></a>
+                        <a href="#" class="text-white opacity-75"><i class="bi bi-linkedin fs-4"></i></a>
+                        <a href="#" class="text-white opacity-75"><i class="bi bi-instagram fs-4"></i></a>
                     </div>
                 </div>
                 <div class="col-lg-2 col-6">
@@ -826,12 +897,15 @@
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     
-    <!-- Smooth Scroll -->
+    <!-- Smooth Scroll + AJAX Form Handling -->
     <script>
+        // Smooth scroll
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href === "#") return;
                 e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
+                const target = document.querySelector(href);
                 if (target) {
                     target.scrollIntoView({
                         behavior: 'smooth',
@@ -841,24 +915,36 @@
             });
         });
 
-        // Form handling
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            const btn = this.querySelector('button[type="submit"]');
+        // AJAX form submission
+        const form = document.getElementById('contactForm');
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = form.querySelector('button[type="submit"]');
             const originalText = btn.innerHTML;
             btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Sending...';
             btn.disabled = true;
-            
-            setTimeout(() => {
-                btn.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i>Sent Successfully!';
-                btn.classList.remove('btn-primary-custom');
-                btn.classList.add('btn-success');
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: new FormData(form),
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (response.ok) {
+                    btn.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i>Sent!';
+                    form.reset();
+                } else {
+                    throw new Error('Form submission failed');
+                }
+            } catch (error) {
+                btn.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-2"></i>Error';
+                console.error(error);
+            } finally {
                 setTimeout(() => {
                     btn.innerHTML = originalText;
                     btn.disabled = false;
-                    btn.classList.remove('btn-success');
-                    btn.classList.add('btn-primary-custom');
                 }, 3000);
-            }, 1500);
+            }
         });
     </script>
 </body>
